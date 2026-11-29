@@ -20,10 +20,16 @@ jobs:
         submodules: recursive
     - name: Rustfmt
       run: cargo fmt --all -- --check
+    - name: Install taplo
+      run: cargo install taplo-cli --version 0.10.0 --locked
+    - name: Taplo
+      run: taplo fmt --check
     - name: clippy
       run: cargo clippy --workspace -- -D warnings
     - name: clippy no-std
       run: cargo clippy --workspace --no-default-features --all-targets -- -D warnings
+    - name: clippy evm-interpreter no-std
+      run: cargo clippy -p evm-interpreter --no-default-features --all-targets -- -D warnings
     - name: clippy with normal features
       run: cargo clippy --workspace --features std,scale,serde --all-targets -- -D warnings
     - name: clippy with ruint
