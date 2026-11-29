@@ -1,15 +1,15 @@
 [workspace]
 members = [
-	"fuzz",
-	"interpreter",
-	"jsontests",
-	"jsontests/proc-macro",
-	"precompile",
-	"future",
-	"compat",
-	"mainnet",
+  "fuzz",
+  "interpreter",
+  "jsontests",
+  "jsontests/proc-macro",
+  "precompile",
+  "future",
+  "compat",
+  "mainnet",
 
-	"features/evm64",
+  "features/evm64",
 ]
 resolver = "2"
 
@@ -45,20 +45,11 @@ sha3 = { version = "0.10", default-features = false }
 evm-interpreter = { workspace = true }
 
 [dev-dependencies]
-hex = { version = "0.4", features = [ "serde" ] }
+hex = { version = "0.4", features = ["serde"] }
 
 [features]
 default = ["std"]
-std = [
-	"sha3/std",
-	"evm-interpreter/std",
-]
-scale = [
-	"evm-interpreter/scale",
-]
-serde = [
-	"evm-interpreter/serde",
-]
-ruint = [
-    "evm-interpreter/ruint",
-]
+std = ["sha3/std", "evm-interpreter/std"]
+scale = ["evm-interpreter/scale"]
+serde = ["evm-interpreter/serde"]
+ruint = ["evm-interpreter/ruint"]
