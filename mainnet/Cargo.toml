@@ -15,7 +15,4 @@ evm-precompile = { workspace = true }
 
 [features]
 default = ["std"]
-std = [
-	"evm/std",
-	"evm-precompile/std",
-]
+std = ["evm/std", "evm-precompile/std"]
